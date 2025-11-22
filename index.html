@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APXGP Team Gear Configurator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Montserrat:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --racing-orange: #ff5e00;
+            --deep-navy: #0a1128;
+            --bg-dark: #121212;
+            --text-light: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            width: 95%;
+            background: var(--deep-navy);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        /* Left Side: Controls */
+        .controls-panel {
+            flex: 1 1 400px;
+            padding: 40px;
+            border-right: 1px solid #333;
+        }
+
+        h1 {
+            font-family: 'Chakra Petch', sans-serif;
+            color: var(--racing-orange);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        .control-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ccc;
+            font-family: 'Chakra Petch', sans-serif;
+            text-transform: uppercase;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            background: #1a1a2e;
+            border: 2px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--racing-orange);
+        }
+
+        .color-picker-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            padding: 0;
+            background: none;
+        }
+        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        input[type="color"]::-webkit-color-swatch { border: 2px solid #555; border-radius: 50%; }
+
+
+        /* Right Side: Preview */
+        .preview-panel {
+            flex: 2 1 600px;
+            background-color: #e0e0e0; /* Neutral light background for the apparel */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 600px;
+            overflow: hidden;
+        }
+
+        /* The Mockup Image Container */
+        .apparel-mockup {
+            position: relative;
+            width: 80%;
+            max-width: 700px;
+            aspect-ratio: 3/4;
+            /* Using a placeholder image for a white hoodie mockup. 
+               In a real production environment, you would host your own clean mockup images. */
+            background-image: url('https://i.pinimg.com/originals/62/98/b0/6298b026a63f8c46c69e706c493a0181.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* The Customized Text Layer */
+        #custom-text-layer {
+            position: absolute;
+            /* Positioning the logo area on the chest */
+            top: 38%; 
+            left: 50%;
+            transform: translate(-50%, -50%);
+            
+            /* Typography */
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 40px;
+            text-transform: uppercase;
+            text-align: center;
+            white-space: nowrap;
+            
+            /* THE MAGIC SAUCE FOR REALISM */
+            color: #000000; /* Default black */
+            opacity: 0.85; /* Slightly see-through so fabric texture shows */
+            /* mix-blend-mode helps dark colors burn into light fabric */
+            mix-blend-mode: multiply; 
+            
+            /* Slight rotation to match the angle of the chest area */
+            transform: translate(-50%, -50%) rotate(-2deg);
+            
+            pointer-events: none; /* Let clicks pass through to the image */
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="controls-panel">
+        <h1>APXGP Configurator</h1>
+        <p class="subtitle">Design your team kit. Enter your sponsor or team name below.</p>
+
+        <div class="control-group">
+            <label for="text-input">Sponsor / Team Text</label>
+            <input type="text" id="text-input" placeholder="Type here (e.g., APXGP)" maxlength="15">
+        </div>
+
+        <div class="control-group">
+            <label>Text Color</label>
+            <div class="color-picker-container">
+                <input type="color" id="color-input" value="#000000">
+            </div>
+        </div>
+
+        <div style="margin-top: 50px; padding: 20px; background: rgba(255,94,0,0.1); border-radius: 10px;">
+            <p style="font-size: 0.9em; color: var(--racing-orange);">💡 <strong>Pro Tip:</strong> Darker colors look best on this white kit because they blend realistically into the fabric shadows.</p>
+        </div>
+    </div>
+
+    <div class="preview-panel">
+        <div class="apparel-mockup">
+            <div id="custom-text-layer">YOUR TEXT</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Select the DOM elements we need to interact with
+    const textInput = document.getElementById('text-input');
+    const colorInput = document.getElementById('color-input');
+    const textLayer = document.getElementById('custom-text-layer');
+
+    // 2. Define the function that updates the preview
+    function updatePreview() {
+        // Update Text Content
+        const userText = textInput.value;
+        if (userText === "") {
+            textLayer.innerText = "YOUR TEXT";
+            textLayer.style.opacity = "0.3"; // Fade out placeholder
+        } else {
+            textLayer.innerText = userText;
+            textLayer.style.opacity = "0.85"; // Bring back full opacity
+        }
+
+        // Update Text Color
+        const userColor = colorInput.value;
+        textLayer.style.color = userColor;
+
+        // Realism Tweak: If color is very light, change blend mode
+        // Light colors don't "multiply" well, they need "normal" or "screen"
+        if (isLightColor(userColor)) {
+             textLayer.style.mixBlendMode = 'normal';
+             // Add a slight shadow to make white text pop off white fabric
+             textLayer.style.textShadow = '0px 2px 5px rgba(0,0,0,0.2)';
+        } else {
+             textLayer.style.mixBlendMode = 'multiply';
+             textLayer.style.textShadow = 'none';
+        }
+    }
+
+    // Helper function to determine if a hex color is light or dark
+    function isLightColor(hex) {
+        // Remove hashtag
+        hex = hex.replace('#', '');
+        // Convert to RGB
+        const r = parseInt(hex.substring(0, 2), 16);
+        const g = parseInt(hex.substring(2, 4), 16);
+        const b = parseInt(hex.substring(4, 6), 16);
+        // Brightness formula
+        const brightness = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+        return brightness > 155; // Threshold for "light"
+    }
+
+
+    // 3. Attach Event Listeners to trigger updates instantly
+    // Listen for typing (keyup) and pasting (input)
+    textInput.addEventListener('keyup', updatePreview);
+    textInput.addEventListener('input', updatePreview);
+    // Listen for color changes
+    colorInput.addEventListener('input', updatePreview);
+
+    // Initial call to set default state
+    updatePreview();
+
+</script>
+
+</body>
+</html>
